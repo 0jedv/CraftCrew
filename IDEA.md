@@ -59,11 +59,33 @@ Al crear un servidor se accede a un panel con varias pestañas:
 - **Admin:** creador del servidor. Gestiona mods, normas, miembros e integración con Discord.
 - **Miembro:** accede al servidor, descarga mods, sube media, usa el chat y ve misiones y normas.
 
+## Arquitectura y decisiones
+
+- **Web externa a los servidores de Minecraft:** CraftCrew no arranca ni controla procesos de Minecraft. Solo gestiona la información, los archivos y la comunicación con los miembros.
+- **Validación de logros:** requiere que el dueño del servidor instale un plugin/mod que envíe el progreso a la API con un token.
+
+### Almacenamiento de archivos
+
+- **Fase inicial (local):** disco del servidor, fuera del directorio público (`storage/servers/{id}/...`). Las descargas pasan por PHP.
+- **Producción:** migrar a almacenamiento compatible con S3 (Cloudflare R2, Backblaze B2 o AWS S3). En local se puede probar con MinIO.
+- **Capa de abstracción `Storage`** con `put`, `get`, `delete` y `url`, para cambiar de disco a S3 sin tocar el resto de la aplicación.
+- **Mods:** guardar SHA-256 para detectar duplicados y comprobar integridad.
+- **Media (vídeos):** alojar en S3/R2 con compresión FFmpeg (MP4 H.264), o enlazar clips de Discord/YouTube/Twitch como alternativa más barata.
+
+### Subida de archivos grandes
+
+- Subida por **fragmentos** desde React (trozos de 5-10 MB, con reanudación si se corta).
+- Ajustes de `upload_max_filesize` y `post_max_size` en PHP como base.
+- Subida directa a S3 mediante URL firmada en producción.
+
+### Tabla `files` (MySQL)
+
+`id`, `server_id`, `folder_id`, `name`, `storage_key`, `size`, `mime`, `sha256`, `uploaded_by`, `created_at`.
+
 ## Preguntas abiertas
 
-- ¿La web arranca el proceso del servidor de Minecraft o solo lo coordina un servidor externo?
-- ¿Cómo se hará el almacenamiento de archivos grandes (mods, vídeos)?
-- ¿Se necesita subida por fragmentos para ficheros grandes?
+- ¿Qué proveedor de almacenamiento usar en producción (R2, B2 o S3)?
+- ¿Se aceptan enlaces externos (YouTube/Twitch/Discord) en Media además de subidas propias?
 
 ## Futuro
 
