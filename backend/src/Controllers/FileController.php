@@ -112,6 +112,28 @@ final class FileController
         exit;
     }
 
+    public static function deleteFolder(int $id): void
+    {
+        $user = need_me();
+        $folder = one('SELECT server_id FROM folders WHERE id = ?', [$id]) ?? fail('Carpeta no encontrada', 404);
+        need_member((int) $folder['server_id'], $user, true);
+
+        $ids = [$id];
+        for ($i = 0; $i < count($ids); $i++) {
+            foreach (all('SELECT id FROM folders WHERE parent_id = ?', [$ids[$i]]) as $child) {
+                $ids[] = (int) $child['id'];
+            }
+        }
+        $marks = implode(',', array_fill(0, count($ids), '?'));
+        $keys = array_column(all("SELECT storage_key FROM files WHERE folder_id IN ($marks)", $ids), 'storage_key');
+
+        q('DELETE FROM folders WHERE id = ?', [$id]);
+        foreach ($keys as $key) {
+            Storage::delete($key);
+        }
+        out(['ok' => true]);
+    }
+
     public static function delete(int $id): void
     {
         $user = need_me();

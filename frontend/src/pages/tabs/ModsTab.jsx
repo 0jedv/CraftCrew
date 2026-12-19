@@ -63,6 +63,12 @@ export default function ModsTab() {
     if (ok) setEditingNote(null);
   }
 
+  function removeFolder(folderId) {
+    if (!window.confirm('¿Borrar la carpeta y todo su contenido?')) return;
+    setEditingNote(null);
+    run(() => api.del(`/folders/${folderId}`));
+  }
+
   function upload(event) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -127,7 +133,10 @@ export default function ModsTab() {
                     <button type="button" className="link link--danger" onClick={() => setEditingNote(null)}>Cancelar</button>
                   </>
                 ) : (
-                  <button type="button" className="link" onClick={() => startNote(f)}>Editar nota</button>
+                  <>
+                    <button type="button" className="link" onClick={() => startNote(f)}>Editar nota</button>
+                    <button type="button" className="link link--danger" onClick={() => removeFolder(f.id)}>Borrar</button>
+                  </>
                 ))}
               </td>
             </tr>

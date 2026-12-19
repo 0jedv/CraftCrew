@@ -32,6 +32,7 @@ $routes = [
     ['GET', '#^/api/files/(\d+)/download$#', [FileController::class, 'download']],
     ['DELETE', '#^/api/files/(\d+)$#', [FileController::class, 'delete']],
     ['PUT', '#^/api/folders/(\d+)$#', [FileController::class, 'updateFolder']],
+    ['DELETE', '#^/api/folders/(\d+)$#', [FileController::class, 'deleteFolder']],
 
     ['GET', '#^/api/servers/(\d+)/media$#', [MediaController::class, 'list']],
     ['POST', '#^/api/servers/(\d+)/media$#', [MediaController::class, 'upload']],

@@ -46,7 +46,7 @@ Abre `http://localhost:5173`. Vite reenvía `/api` al backend en el puerto 8000.
 - Landing con botón **Crear servidor**.
 - Registro, login y sesión.
 - Panel de servidor con pestañas:
-  - **Mods:** explorador de carpetas con fecha y nota (editable por el admin), subida de mods y packs (`.jar`, `.zip`, `.mcpack`, `.mcaddon`, `.mrpack`…) y descarga para miembros. Detecta duplicados por SHA-256.
+  - **Mods:** explorador de carpetas con fecha y nota (editable por el admin), subida de mods y packs (`.jar`, `.zip`, `.mcpack`, `.mcaddon`, `.mrpack`…) y descarga para miembros. El admin puede borrar archivos y carpetas (con todo su contenido). Detecta duplicados por SHA-256.
 - Perfil de usuario: cambiar usuario, email y contraseña.
   - **Media:** los miembros suben clips o imágenes y se reproducen en la web, o el admin enlaza una carpeta externa (Google Drive) que se incrusta y se abre desde la pestaña sin guardar nada en el servidor.
   - **Chat:** mensajes del servidor, con miembros activos en los últimos 5 minutos.
