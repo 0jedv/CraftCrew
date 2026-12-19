@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
 import { NavLink, Outlet, useParams } from 'react-router-dom';
 import { api } from '../api.js';
+import { useI18n } from '../i18n.jsx';
 
 const tabs = [
-  ['mods', 'Mods'],
-  ['media', 'Media'],
-  ['chat', 'Chat'],
-  ['misiones', 'Misiones'],
-  ['normas', 'Normas'],
+  ['mods', 'tab.mods'],
+  ['media', 'tab.media'],
+  ['chat', 'tab.chat'],
+  ['eventos', 'tab.events'],
+  ['misiones', 'tab.missions'],
+  ['normas', 'tab.rules'],
+  ['actividad', 'tab.activity'],
 ];
 
 export default function ServerPage() {
   const { id } = useParams();
+  const { t } = useI18n();
   const [server, setServer] = useState(null);
   const [members, setMembers] = useState([]);
   const [error, setError] = useState('');
@@ -32,29 +36,27 @@ export default function ServerPage() {
   if (error) return <p className="error">{error}</p>;
   if (!server) return null;
 
-  const admin = server.role === 'admin';
-
   return (
     <div className="server">
       <header className="server-head">
         <div>
           <h1>{server.name}</h1>
-          <p className="muted">{server.description || 'Sin descripción'}</p>
+          <p className="muted">{server.description || t('common.noDescription')}</p>
         </div>
         <div className="invite">
-          <span className="muted">Código de invitación</span>
+          <span className="muted">{t('server.inviteCode')}</span>
           <code>{server.invite_code}</code>
         </div>
       </header>
 
       <nav className="tabs">
-        {tabs.map(([path, label]) => (
-          <NavLink key={path} to={path} className="tab">{label}</NavLink>
+        {tabs.map(([path, key]) => (
+          <NavLink key={path} to={path} className="tab">{t(key)}</NavLink>
         ))}
       </nav>
 
       <div className="tab-body">
-        <Outlet context={{ server, members, admin, reload: load }} />
+        <Outlet context={{ server, members, admin: server.role === 'admin', reload: load }} />
       </div>
     </div>
   );

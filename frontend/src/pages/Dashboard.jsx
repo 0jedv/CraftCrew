@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
+import { useI18n } from '../i18n.jsx';
 
 export default function Dashboard() {
   const navigate = useNavigate();
+  const { t } = useI18n();
   const [servers, setServers] = useState([]);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -47,52 +49,54 @@ export default function Dashboard() {
   return (
     <div className="dashboard">
       <div className="page-head">
-        <h1>Servidores</h1>
-        <p className="muted">Los servidores de los que formas parte.</p>
+        <h1>{t('dash.title')}</h1>
+        <p className="muted">{t('dash.subtitle')}</p>
       </div>
       {error && <p className="error">{error}</p>}
 
       <div className="split">
         <section>
-          <h2 className="section-title">Tus servidores</h2>
+          <h2 className="section-title">{t('dash.myServers')}</h2>
           <ul className="rows">
             {servers.map((s) => (
               <li key={s.id} className="row">
                 <div>
                   <Link to={`/servers/${s.id}/mods`} className="row-title">{s.name}</Link>
-                  <p className="muted">{s.description || 'Sin descripción'}</p>
+                  <p className="muted">{s.description || t('common.noDescription')}</p>
                 </div>
                 <div className="row-side">
-                  <span className={s.role === 'admin' ? 'tag tag--accent' : 'tag'}>{s.role === 'admin' ? 'admin' : 'miembro'}</span>
+                  <span className={s.role === 'admin' ? 'tag tag--accent' : 'tag'}>
+                    {s.role === 'admin' ? t('common.admin') : t('common.member')}
+                  </span>
                   <span className="code">{s.invite_code}</span>
                 </div>
               </li>
             ))}
-            {servers.length === 0 && <li className="muted empty">Aún no hay servidores. Crea uno o únete con un código.</li>}
+            {servers.length === 0 && <li className="muted empty">{t('dash.empty')}</li>}
           </ul>
         </section>
 
         <aside className="stack">
           <form onSubmit={create} className="panel stack">
-            <h2 className="section-title">Crear servidor</h2>
+            <h2 className="section-title">{t('dash.createTitle')}</h2>
             <label className="field">
-              <span>Nombre</span>
+              <span>{t('dash.name')}</span>
               <input name="name" required minLength={3} maxLength={40} />
             </label>
             <label className="field">
-              <span>Descripción</span>
+              <span>{t('dash.description')}</span>
               <textarea name="description" rows={3} maxLength={300} />
             </label>
-            <button type="submit" className="btn" disabled={busy}>Crear</button>
+            <button type="submit" className="btn" disabled={busy}>{t('dash.create')}</button>
           </form>
 
           <form onSubmit={join} className="panel stack">
-            <h2 className="section-title">Unirse con código</h2>
+            <h2 className="section-title">{t('dash.joinTitle')}</h2>
             <label className="field">
-              <span>Código de invitación</span>
+              <span>{t('dash.inviteCode')}</span>
               <input name="code" required maxLength={16} />
             </label>
-            <button type="submit" className="btn btn--line" disabled={busy}>Unirme</button>
+            <button type="submit" className="btn btn--line" disabled={busy}>{t('dash.join')}</button>
           </form>
         </aside>
       </div>

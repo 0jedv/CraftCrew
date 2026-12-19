@@ -2,10 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { useParams, useOutletContext } from 'react-router-dom';
 import { api, fileUrl } from '../../api.js';
 import { formatBytes, formatDate } from '../../format.js';
+import { useI18n } from '../../i18n.jsx';
 
 export default function ModsTab() {
   const { id } = useParams();
   const { admin } = useOutletContext();
+  const { t, lang } = useI18n();
   const [folder, setFolder] = useState(null);
   const [listing, setListing] = useState({ crumbs: [], folders: [], files: [] });
   const [editingNote, setEditingNote] = useState(null);
@@ -64,7 +66,7 @@ export default function ModsTab() {
   }
 
   function removeFolder(folderId) {
-    if (!window.confirm('¿Borrar la carpeta y todo su contenido?')) return;
+    if (!window.confirm(t('mods.confirmDeleteFolder'))) return;
     setEditingNote(null);
     run(() => api.del(`/folders/${folderId}`));
   }
@@ -81,14 +83,14 @@ export default function ModsTab() {
   }
 
   function remove(fileId) {
-    if (!window.confirm('¿Borrar este archivo?')) return;
+    if (!window.confirm(t('mods.confirmDeleteFile'))) return;
     run(() => api.del(`/files/${fileId}`));
   }
 
   return (
     <div className="stack">
       <div className="crumbs">
-        <button type="button" className="crumb" onClick={() => setFolder(null)}>Servidor</button>
+        <button type="button" className="crumb" onClick={() => setFolder(null)}>{t('mods.server')}</button>
         {listing.crumbs.map((crumb) => (
           <span key={crumb.id}>
             <span className="crumb-sep">/</span>
@@ -102,10 +104,10 @@ export default function ModsTab() {
       <table className="file-table">
         <thead>
           <tr>
-            <th>Nombre</th>
-            <th>Nota</th>
-            <th className="right">Tamaño</th>
-            <th className="right">Fecha</th>
+            <th>{t('mods.colName')}</th>
+            <th>{t('mods.colNote')}</th>
+            <th className="right">{t('mods.colSize')}</th>
+            <th className="right">{t('mods.colDate')}</th>
             <th />
           </tr>
         </thead>
@@ -120,22 +122,22 @@ export default function ModsTab() {
                     value={noteDraft}
                     onChange={(event) => setNoteDraft(event.target.value)}
                     maxLength={500}
-                    aria-label={`Nota de ${f.name}`}
+                    aria-label={t('mods.noteAria', { name: f.name })}
                   />
-                ) : (f.note || 'Sin nota')}
+                ) : (f.note || t('mods.noNote'))}
               </td>
               <td className="right muted" />
-              <td className="right muted">{formatDate(f.created_at)}</td>
+              <td className="right muted">{formatDate(f.created_at, lang)}</td>
               <td className="right actions" onClick={(event) => event.stopPropagation()}>
                 {admin && (editingNote === f.id ? (
                   <>
-                    <button type="button" className="link" onClick={() => saveNote(f.id)} disabled={busy}>Guardar</button>
-                    <button type="button" className="link link--danger" onClick={() => setEditingNote(null)}>Cancelar</button>
+                    <button type="button" className="link" onClick={() => saveNote(f.id)} disabled={busy}>{t('mods.save')}</button>
+                    <button type="button" className="link link--danger" onClick={() => setEditingNote(null)}>{t('mods.cancel')}</button>
                   </>
                 ) : (
                   <>
-                    <button type="button" className="link" onClick={() => startNote(f)}>Editar nota</button>
-                    <button type="button" className="link link--danger" onClick={() => removeFolder(f.id)}>Borrar</button>
+                    <button type="button" className="link" onClick={() => startNote(f)}>{t('mods.editNote')}</button>
+                    <button type="button" className="link link--danger" onClick={() => removeFolder(f.id)}>{t('mods.delete')}</button>
                   </>
                 ))}
               </td>
@@ -144,17 +146,17 @@ export default function ModsTab() {
           {listing.files.map((f) => (
             <tr key={f.id}>
               <td><span className="file-name">{f.name}</span><span className="muted uploader">{f.uploader}</span></td>
-              <td className="muted">{f.note || 'Sin nota'}</td>
+              <td className="muted">{f.note || t('mods.noNote')}</td>
               <td className="right num">{formatBytes(f.size)}</td>
-              <td className="right muted">{formatDate(f.created_at)}</td>
+              <td className="right muted">{formatDate(f.created_at, lang)}</td>
               <td className="right actions">
-                <a className="link" href={fileUrl(`/files/${f.id}/download`)}>Descargar</a>
-                {admin && <button type="button" className="link link--danger" onClick={() => remove(f.id)}>Borrar</button>}
+                <a className="link" href={fileUrl(`/files/${f.id}/download`)}>{t('mods.download')}</a>
+                {admin && <button type="button" className="link link--danger" onClick={() => remove(f.id)}>{t('mods.delete')}</button>}
               </td>
             </tr>
           ))}
           {listing.folders.length === 0 && listing.files.length === 0 && (
-            <tr><td colSpan={5} className="muted empty">Esta carpeta está vacía.</td></tr>
+            <tr><td colSpan={5} className="muted empty">{t('mods.empty')}</td></tr>
           )}
         </tbody>
       </table>
@@ -162,29 +164,29 @@ export default function ModsTab() {
       {admin && (
         <div className="tools">
           <form onSubmit={createFolder} className="panel stack">
-            <h2 className="section-title">Nueva carpeta</h2>
+            <h2 className="section-title">{t('mods.newFolder')}</h2>
             <label className="field">
-              <span>Nombre</span>
+              <span>{t('mods.name')}</span>
               <input name="name" required maxLength={120} />
             </label>
             <label className="field">
-              <span>Nota (opcional)</span>
-              <input name="note" maxLength={500} placeholder="Qué hay dentro, cómo instalarlo…" />
+              <span>{t('mods.noteOptional')}</span>
+              <input name="note" maxLength={500} placeholder={t('mods.notePlaceholder')} />
             </label>
-            <button type="submit" className="btn btn--line btn--sm" disabled={busy}>Crear carpeta</button>
+            <button type="submit" className="btn btn--line btn--sm" disabled={busy}>{t('mods.createFolder')}</button>
           </form>
 
           <form onSubmit={upload} className="panel stack">
-            <h2 className="section-title">Subir archivo</h2>
+            <h2 className="section-title">{t('mods.uploadTitle')}</h2>
             <label className="field">
-              <span>Archivo (.jar, .zip, packs .mcpack / .mcaddon / .mrpack, .json…)</span>
+              <span>{t('mods.fileLabel')}</span>
               <input name="file" type="file" required />
             </label>
             <label className="field">
-              <span>Nota de instalación</span>
-              <input name="note" maxLength={500} placeholder="Cliente, servidor, opcional…" />
+              <span>{t('mods.installNote')}</span>
+              <input name="note" maxLength={500} placeholder={t('mods.installPlaceholder')} />
             </label>
-            <button type="submit" className="btn btn--sm" disabled={busy}>{busy ? 'Subiendo' : 'Subir'}</button>
+            <button type="submit" className="btn btn--sm" disabled={busy}>{busy ? t('mods.uploading') : t('mods.upload')}</button>
           </form>
         </div>
       )}

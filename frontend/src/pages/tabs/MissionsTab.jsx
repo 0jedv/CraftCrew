@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useParams, useOutletContext } from 'react-router-dom';
 import { api } from '../../api.js';
+import { useI18n } from '../../i18n.jsx';
 
 export default function MissionsTab() {
   const { id } = useParams();
   const { admin } = useOutletContext();
+  const { t } = useI18n();
   const [data, setData] = useState({ missions: [], members: 0 });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -49,22 +51,22 @@ export default function MissionsTab() {
     <div className="stack">
       {admin && (
         <form onSubmit={create} className="panel stack">
-          <h2 className="section-title">Nueva misión</h2>
+          <h2 className="section-title">{t('missions.new')}</h2>
           <div className="grid-2">
             <label className="field">
-              <span>Título</span>
+              <span>{t('missions.title')}</span>
               <input name="title" required minLength={3} maxLength={120} />
             </label>
             <label className="field">
-              <span>Logro de Minecraft (opcional)</span>
+              <span>{t('missions.advancement')}</span>
               <input name="advancement" maxLength={190} placeholder="minecraft:story/mine_diamond" />
             </label>
           </div>
           <label className="field">
-            <span>Descripción</span>
+            <span>{t('missions.description')}</span>
             <input name="description" maxLength={500} />
           </label>
-          <button type="submit" className="btn btn--sm" disabled={busy}>Crear misión</button>
+          <button type="submit" className="btn btn--sm" disabled={busy}>{t('missions.create')}</button>
         </form>
       )}
 
@@ -77,7 +79,7 @@ export default function MissionsTab() {
               <h3>{m.title}</h3>
               {m.description && <p className="muted">{m.description}</p>}
               <p className="muted meta">
-                {m.done_count} de {data.members} completada
+                {t('missions.progress', { done: m.done_count, total: data.members })}
                 {m.advancement && <span className="code">{m.advancement}</span>}
               </p>
             </div>
@@ -86,11 +88,11 @@ export default function MissionsTab() {
               className={m.mine ? 'btn btn--line btn--sm' : 'btn btn--sm'}
               onClick={() => toggle(m.id)}
             >
-              {m.mine ? 'Completada' : 'Marcar hecha'}
+              {m.mine ? t('missions.done') : t('missions.mark')}
             </button>
           </li>
         ))}
-        {data.missions.length === 0 && <li className="muted empty">No hay misiones todavía.</li>}
+        {data.missions.length === 0 && <li className="muted empty">{t('missions.empty')}</li>}
       </ul>
     </div>
   );

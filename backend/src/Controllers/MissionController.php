@@ -41,6 +41,7 @@ final class MissionController
         q('INSERT INTO missions (server_id, title, description, advancement, created_by) VALUES (?, ?, ?, ?, ?)', [
             $sid, $title, mb_substr($description, 0, 500), $advancement, $user['id'],
         ]);
+        log_activity($sid, $user['id'], 'mission_create', $title);
         out(['id' => (int) db()->lastInsertId()], 201);
     }
 

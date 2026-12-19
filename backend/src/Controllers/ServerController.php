@@ -36,6 +36,7 @@ final class ServerController
         $id = (int) $pdo->lastInsertId();
         q('INSERT INTO server_members (server_id, user_id, role) VALUES (?, ?, ?)', [$id, $user['id'], 'admin']);
         $pdo->commit();
+        log_activity($id, $user['id'], 'server_create', $name);
 
         out(['id' => $id], 201);
     }
@@ -45,9 +46,12 @@ final class ServerController
         $user = need_me();
         $code = strtolower(trim((string) (body()['code'] ?? '')));
         $server = one('SELECT id FROM servers WHERE invite_code = ?', [$code]) ?? fail('Código no válido', 404);
-        q('INSERT IGNORE INTO server_members (server_id, user_id, role) VALUES (?, ?, ?)', [
+        $st = q('INSERT IGNORE INTO server_members (server_id, user_id, role) VALUES (?, ?, ?)', [
             $server['id'], $user['id'], 'member',
         ]);
+        if ($st->rowCount() > 0) {
+            log_activity((int) $server['id'], $user['id'], 'member_join');
+        }
         out(['id' => (int) $server['id']]);
     }
 
@@ -88,6 +92,7 @@ final class ServerController
             fail('Las normas son demasiado largas');
         }
         q('INSERT INTO rules (server_id, body) VALUES (?, ?) ON DUPLICATE KEY UPDATE body = ?', [$sid, $text, $text]);
+        log_activity($sid, $user['id'], 'rules_update');
         out(['ok' => true]);
     }
 
@@ -98,6 +103,7 @@ final class ServerController
         $url = trim((string) (body()['url'] ?? ''));
         if ($url === '') {
             q('UPDATE servers SET media_url = NULL WHERE id = ?', [$sid]);
+            log_activity($sid, $user['id'], 'media_link_clear');
             out(['media_url' => null]);
         }
         if (strlen($url) > 500 || !filter_var($url, FILTER_VALIDATE_URL)) {
@@ -108,6 +114,7 @@ final class ServerController
             fail('El enlace debe empezar por https://');
         }
         q('UPDATE servers SET media_url = ? WHERE id = ?', [$url, $sid]);
+        log_activity($sid, $user['id'], 'media_link_set', $url);
         out(['media_url' => $url]);
     }
 }

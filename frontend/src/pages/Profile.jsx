@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
+import { useI18n } from '../i18n.jsx';
 
 export default function Profile() {
   const { user, setUser } = useAuth();
+  const { t } = useI18n();
   const [error, setError] = useState('');
   const [profileStatus, setProfileStatus] = useState('');
   const [passwordStatus, setPasswordStatus] = useState('');
@@ -17,7 +19,7 @@ export default function Profile() {
     try {
       const data = await api.put('/auth/profile', Object.fromEntries(new FormData(event.currentTarget)));
       setUser(data.user);
-      setProfileStatus('Datos guardados.');
+      setProfileStatus(t('profile.saved'));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -33,7 +35,7 @@ export default function Profile() {
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));
     if (values.new_password !== values.repeat_password) {
-      setError('Las contraseñas nuevas no coinciden');
+      setError(t('profile.mismatch'));
       setBusy(false);
       return;
     }
@@ -43,7 +45,7 @@ export default function Profile() {
         new_password: values.new_password,
       });
       form.reset();
-      setPasswordStatus('Contraseña actualizada.');
+      setPasswordStatus(t('profile.passwordSaved'));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -54,45 +56,45 @@ export default function Profile() {
   return (
     <div className="profile">
       <div className="page-head">
-        <h1>Perfil</h1>
-        <p className="muted">Tus datos de cuenta y contraseña.</p>
+        <h1>{t('profile.title')}</h1>
+        <p className="muted">{t('profile.subtitle')}</p>
       </div>
 
       {error && <p className="error">{error}</p>}
 
       <div className="split">
         <form key={user.username} onSubmit={saveProfile} className="panel stack">
-          <h2 className="section-title">Datos de la cuenta</h2>
+          <h2 className="section-title">{t('profile.account')}</h2>
           <label className="field">
-            <span>Usuario</span>
+            <span>{t('auth.username')}</span>
             <input name="username" defaultValue={user.username} required minLength={3} maxLength={24} />
           </label>
           <label className="field">
-            <span>Email</span>
+            <span>{t('auth.email')}</span>
             <input name="email" type="email" defaultValue={user.email} required />
           </label>
           <div className="row-actions">
-            <button type="submit" className="btn btn--sm" disabled={busy}>Guardar datos</button>
+            <button type="submit" className="btn btn--sm" disabled={busy}>{t('profile.save')}</button>
             {profileStatus && <span className="muted">{profileStatus}</span>}
           </div>
         </form>
 
         <form onSubmit={savePassword} className="panel stack">
-          <h2 className="section-title">Cambiar contraseña</h2>
+          <h2 className="section-title">{t('profile.passwordTitle')}</h2>
           <label className="field">
-            <span>Contraseña actual</span>
+            <span>{t('profile.currentPassword')}</span>
             <input name="current_password" type="password" autoComplete="current-password" required />
           </label>
           <label className="field">
-            <span>Contraseña nueva</span>
+            <span>{t('profile.newPassword')}</span>
             <input name="new_password" type="password" autoComplete="new-password" required minLength={8} />
           </label>
           <label className="field">
-            <span>Repite la contraseña nueva</span>
+            <span>{t('profile.repeatPassword')}</span>
             <input name="repeat_password" type="password" autoComplete="new-password" required minLength={8} />
           </label>
           <div className="row-actions">
-            <button type="submit" className="btn btn--line btn--sm" disabled={busy}>Cambiar contraseña</button>
+            <button type="submit" className="btn btn--line btn--sm" disabled={busy}>{t('profile.changePassword')}</button>
             {passwordStatus && <span className="muted">{passwordStatus}</span>}
           </div>
         </form>

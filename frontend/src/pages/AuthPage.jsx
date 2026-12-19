@@ -2,10 +2,13 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
+import { useI18n } from '../i18n.jsx';
+import LangSwitch from '../components/LangSwitch.jsx';
 
 export default function AuthPage({ mode }) {
   const isRegister = mode === 'register';
   const { setUser } = useAuth();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -28,32 +31,35 @@ export default function AuthPage({ mode }) {
 
   return (
     <div className="auth container">
-      <Link to="/" className="wordmark">CraftCrew</Link>
+      <div className="auth-top">
+        <Link to="/" className="wordmark">CraftCrew</Link>
+        <LangSwitch />
+      </div>
       <div className="panel auth-panel">
-        <h1>{isRegister ? 'Crea tu cuenta' : 'Entra en tu cuenta'}</h1>
+        <h1>{isRegister ? t('auth.registerTitle') : t('auth.loginTitle')}</h1>
         <form onSubmit={submit} className="stack">
           {isRegister && (
             <label className="field">
-              <span>Usuario</span>
+              <span>{t('auth.username')}</span>
               <input name="username" autoComplete="username" required minLength={3} maxLength={24} />
             </label>
           )}
           <label className="field">
-            <span>Email</span>
+            <span>{t('auth.email')}</span>
             <input name="email" type="email" autoComplete="email" required />
           </label>
           <label className="field">
-            <span>Contraseña</span>
+            <span>{t('auth.password')}</span>
             <input name="password" type="password" autoComplete={isRegister ? 'new-password' : 'current-password'} required minLength={8} />
           </label>
           {error && <p className="error">{error}</p>}
           <button type="submit" className="btn" disabled={busy}>
-            {busy ? 'Un momento' : isRegister ? 'Crear cuenta' : 'Entrar'}
+            {busy ? t('auth.busy') : isRegister ? t('auth.submitRegister') : t('auth.submitLogin')}
           </button>
         </form>
         <p className="muted switch">
-          {isRegister ? '¿Ya tienes cuenta?' : '¿Todavía no tienes cuenta?'}{' '}
-          <Link to={isRegister ? '/login' : '/register'}>{isRegister ? 'Entra aquí' : 'Regístrate'}</Link>
+          {isRegister ? t('auth.haveAccount') : t('auth.noAccount')}{' '}
+          <Link to={isRegister ? '/login' : '/register'}>{isRegister ? t('auth.goLogin') : t('auth.goRegister')}</Link>
         </p>
       </div>
     </div>

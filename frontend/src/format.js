@@ -10,12 +10,13 @@ export function formatBytes(bytes) {
   return `${value.toFixed(value < 10 ? 1 : 0)} ${units[i]}`;
 }
 
+const locale = (lang) => (lang === 'en' ? 'en-GB' : 'es-ES');
 const toDate = (sql) => new Date(sql.replace(' ', 'T'));
 
-export function formatDate(sql) {
-  return toDate(sql).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' });
+export function formatDate(sql, lang = 'es') {
+  return toDate(sql).toLocaleDateString(locale(lang), { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-export function formatTime(sql) {
-  return toDate(sql).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+export function formatTime(sql, lang = 'es') {
+  return toDate(sql).toLocaleTimeString(locale(lang), { hour: '2-digit', minute: '2-digit' });
 }

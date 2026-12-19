@@ -84,6 +84,13 @@ function role_in(int $serverId, int $userId): ?string
     return one('SELECT role FROM server_members WHERE server_id = ? AND user_id = ?', [$serverId, $userId])['role'] ?? null;
 }
 
+function log_activity(int $serverId, int $userId, string $action, string $detail = ''): void
+{
+    q('INSERT INTO activity_log (server_id, user_id, action, detail) VALUES (?, ?, ?, ?)', [
+        $serverId, $userId, $action, mb_substr($detail, 0, 255),
+    ]);
+}
+
 function need_member(int $serverId, array $user, bool $admin = false): string
 {
     $role = role_in($serverId, (int) $user['id']) ?? fail('No eres miembro de este servidor', 403);

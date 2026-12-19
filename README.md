@@ -50,8 +50,12 @@ Abre `http://localhost:5173`. Vite reenvía `/api` al backend en el puerto 8000.
 - Perfil de usuario: cambiar usuario, email y contraseña.
   - **Media:** los miembros suben clips o imágenes y se reproducen en la web, o el admin enlaza una carpeta externa (Google Drive) que se incrusta y se abre desde la pestaña sin guardar nada en el servidor.
   - **Chat:** mensajes del servidor, con miembros activos en los últimos 5 minutos.
+  - **Eventos:** calendario semanal de quedadas creadas por el admin, con hora opcional y votación "Asisto / No asisto" de cada miembro.
   - **Misiones:** el admin crea retos; cada jugador marca los suyos como completados.
   - **Normas:** texto editable solo por el admin.
+  - **Actividad:** registro de quién subió, borró o cambió archivos, carpetas, normas, misiones, eventos y enlaces.
+- Página pública **Cómo funciona** (`/como-funciona`) con guía de uso.
+- Selector de idioma **ESP / EN** en toda la interfaz (se guarda en el navegador).
 - Invitación mediante código por servidor.
 
 ## Pendiente para siguientes versiones

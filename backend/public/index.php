@@ -45,6 +45,13 @@ $routes = [
     ['GET', '#^/api/servers/(\d+)/missions$#', [MissionController::class, 'list']],
     ['POST', '#^/api/servers/(\d+)/missions$#', [MissionController::class, 'create']],
     ['POST', '#^/api/missions/(\d+)/toggle$#', [MissionController::class, 'toggle']],
+
+    ['GET', '#^/api/servers/(\d+)/events$#', [EventsController::class, 'index']],
+    ['POST', '#^/api/servers/(\d+)/events$#', [EventsController::class, 'create']],
+    ['DELETE', '#^/api/events/(\d+)$#', [EventsController::class, 'delete']],
+    ['POST', '#^/api/events/(\d+)/vote$#', [EventsController::class, 'vote']],
+
+    ['GET', '#^/api/servers/(\d+)/activity$#', [ActivityController::class, 'index']],
 ];
 
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';

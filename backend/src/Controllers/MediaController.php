@@ -43,6 +43,7 @@ final class MediaController
         q('INSERT INTO media (server_id, title, storage_key, size, mime, uploaded_by) VALUES (?, ?, ?, ?, ?, ?)', [
             $sid, $title, $key, $f['size'], $mime, $user['id'],
         ]);
+        log_activity($sid, $user['id'], 'media_upload', $title);
         out(['id' => (int) db()->lastInsertId()], 201);
     }
 
@@ -67,7 +68,7 @@ final class MediaController
     public static function delete(int $id): void
     {
         $user = need_me();
-        $m = one('SELECT server_id, storage_key, uploaded_by FROM media WHERE id = ?', [$id])
+        $m = one('SELECT server_id, storage_key, uploaded_by, title FROM media WHERE id = ?', [$id])
             ?? fail('Clip no encontrado', 404);
         $role = need_member((int) $m['server_id'], $user);
         if ((int) $m['uploaded_by'] !== (int) $user['id'] && $role !== 'admin') {
@@ -75,6 +76,7 @@ final class MediaController
         }
         q('DELETE FROM media WHERE id = ?', [$id]);
         Storage::delete($m['storage_key']);
+        log_activity((int) $m['server_id'], $user['id'], 'media_delete', $m['title']);
         out(['ok' => true]);
     }
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams, useOutletContext } from 'react-router-dom';
 import { api } from '../../api.js';
 import { useAuth } from '../../auth.jsx';
+import { useI18n } from '../../i18n.jsx';
 import { formatTime } from '../../format.js';
 
 function merge(list, incoming) {
@@ -13,6 +14,7 @@ export default function ChatTab() {
   const { id } = useParams();
   const { members } = useOutletContext();
   const { user } = useAuth();
+  const { t, lang } = useI18n();
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState('');
   const [error, setError] = useState('');
@@ -70,38 +72,38 @@ export default function ChatTab() {
             <div key={m.id} className={m.user_id === user.id ? 'msg msg--mine' : 'msg'}>
               <span className="msg-head">
                 <span className="msg-name">{m.username}</span>
-                <span className="muted">{formatTime(m.created_at)}</span>
+                <span className="muted">{formatTime(m.created_at, lang)}</span>
               </span>
               <p>{m.body}</p>
             </div>
           ))}
-          {messages.length === 0 && <p className="muted empty">Sin mensajes todavía.</p>}
+          {messages.length === 0 && <p className="muted empty">{t('chat.empty')}</p>}
         </div>
         {error && <p className="error">{error}</p>}
         <form onSubmit={send} className="chat-form">
           <input
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder="Escribe un mensaje"
+            placeholder={t('chat.placeholder')}
             maxLength={1000}
-            aria-label="Mensaje"
+            aria-label={t('chat.inputAria')}
           />
-          <button type="submit" className="btn btn--sm">Enviar</button>
+          <button type="submit" className="btn btn--sm">{t('chat.send')}</button>
         </form>
       </div>
 
       <aside className="members">
-        <h2 className="section-title">Miembros</h2>
+        <h2 className="section-title">{t('chat.members')}</h2>
         <ul className="member-list">
           {members.map((m) => (
             <li key={m.id}>
               <span className={m.online ? 'dot dot--on' : 'dot'} />
               <span>{m.username}</span>
-              <span className="muted member-role">{m.role === 'admin' ? 'admin' : ''}</span>
+              <span className="muted member-role">{m.role === 'admin' ? t('common.admin') : ''}</span>
             </li>
           ))}
         </ul>
-        <p className="muted note">La conexión con Discord llega en la siguiente fase.</p>
+        <p className="muted note">{t('chat.discordNote')}</p>
       </aside>
     </div>
   );

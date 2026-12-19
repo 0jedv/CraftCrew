@@ -44,16 +44,18 @@ final class FileController
         $parent = self::folderId($sid, $b['parent_id'] ?? null);
         $note = mb_substr(trim((string) ($b['note'] ?? '')), 0, 500);
         q('INSERT INTO folders (server_id, parent_id, name, note) VALUES (?, ?, ?, ?)', [$sid, $parent, $name, $note]);
+        log_activity($sid, $user['id'], 'folder_create', $name);
         out(['id' => (int) db()->lastInsertId()], 201);
     }
 
     public static function updateFolder(int $id): void
     {
         $user = need_me();
-        $folder = one('SELECT server_id FROM folders WHERE id = ?', [$id]) ?? fail('Carpeta no encontrada', 404);
+        $folder = one('SELECT server_id, name FROM folders WHERE id = ?', [$id]) ?? fail('Carpeta no encontrada', 404);
         need_member((int) $folder['server_id'], $user, true);
         $note = mb_substr(trim((string) (body()['note'] ?? '')), 0, 500);
         q('UPDATE folders SET note = ? WHERE id = ?', [$note, $id]);
+        log_activity((int) $folder['server_id'], $user['id'], 'folder_note', $folder['name']);
         out(['ok' => true]);
     }
 
@@ -91,6 +93,7 @@ final class FileController
             $sid, $folderId, $name, $key, $f['size'],
             $f['type'] ?: 'application/octet-stream', $sha, $note, $user['id'],
         ]);
+        log_activity($sid, $user['id'], 'file_upload', $name);
         out(['id' => (int) db()->lastInsertId()], 201);
     }
 
@@ -131,17 +134,19 @@ final class FileController
         foreach ($keys as $key) {
             Storage::delete($key);
         }
+        log_activity((int) $folder['server_id'], $user['id'], 'folder_delete', $folder['name']);
         out(['ok' => true]);
     }
 
     public static function delete(int $id): void
     {
         $user = need_me();
-        $f = one('SELECT server_id, storage_key FROM files WHERE id = ?', [$id])
+        $f = one('SELECT server_id, storage_key, name FROM files WHERE id = ?', [$id])
             ?? fail('Archivo no encontrado', 404);
         need_member((int) $f['server_id'], $user, true);
         q('DELETE FROM files WHERE id = ?', [$id]);
         Storage::delete($f['storage_key']);
+        log_activity((int) $f['server_id'], $user['id'], 'file_delete', $f['name']);
         out(['ok' => true]);
     }
 

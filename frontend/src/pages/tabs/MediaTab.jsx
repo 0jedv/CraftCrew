@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useParams, useOutletContext } from 'react-router-dom';
 import { api, fileUrl } from '../../api.js';
 import { formatDate } from '../../format.js';
+import { useI18n } from '../../i18n.jsx';
 
 function driveFolderId(url) {
   const match = url.match(/drive\.google\.com\/(?:drive\/)?folders\/([a-zA-Z0-9_-]+)/)
@@ -12,6 +13,7 @@ function driveFolderId(url) {
 export default function MediaTab() {
   const { id } = useParams();
   const { admin, server, reload } = useOutletContext();
+  const { t, lang } = useI18n();
   const mediaUrl = server.media_url || '';
   const driveId = mediaUrl ? driveFolderId(mediaUrl) : null;
 
@@ -51,7 +53,7 @@ export default function MediaTab() {
   }
 
   async function remove(mediaId) {
-    if (!window.confirm('¿Borrar este clip?')) return;
+    if (!window.confirm(t('media.confirmDelete'))) return;
     setError('');
     try {
       await api.del(`/media/${mediaId}`);
@@ -76,7 +78,7 @@ export default function MediaTab() {
   }
 
   async function clearLink() {
-    if (!window.confirm('¿Quitar la carpeta externa de Media?')) return;
+    if (!window.confirm(t('media.confirmRemoveLink'))) return;
     setBusy(true);
     setError('');
     try {
@@ -97,43 +99,33 @@ export default function MediaTab() {
         <div className="panel stack">
           <div className="drive-head">
             <div>
-              <h2 className="section-title">Carpeta externa de Media</h2>
-              <p className="muted">
-                Los clips se guardan en la carpeta del admin, no en CraftCrew.
-              </p>
+              <h2 className="section-title">{t('media.driveTitle')}</h2>
+              <p className="muted">{t('media.driveText')}</p>
             </div>
             <a className="btn btn--sm" href={mediaUrl} target="_blank" rel="noopener noreferrer">
-              Abrir carpeta
+              {t('media.openFolder')}
             </a>
           </div>
           {driveId ? (
             <iframe
               className="drive-frame"
               src={`https://drive.google.com/embeddedfolderview?id=${driveId}#grid`}
-              title="Carpeta de Google Drive"
+              title={t('media.embedTitle')}
               loading="lazy"
             />
           ) : (
-            <p className="muted">
-              Este enlace se abre en una pestaña nueva. Para verlo incrustado aquí, enlaza una carpeta de Google Drive.
-            </p>
+            <p className="muted">{t('media.otherLink')}</p>
           )}
-          <p className="muted note">
-            Compártela como «Cualquier persona con el enlace» para que la vean todos. Para que suban clips, dales permiso de editor.
-          </p>
+          <p className="muted note">{t('media.permissionsNote')}</p>
         </div>
       )}
 
       {admin && (
         <form onSubmit={saveLink} className="panel stack">
-          <h2 className="section-title">{mediaUrl ? 'Cambiar carpeta externa' : 'Enlazar carpeta externa (Google Drive u otra)'}</h2>
-          {!mediaUrl && (
-            <p className="muted">
-              Pega el enlace de una carpeta que hayas creado y compartido. Media mostrará esa carpeta en lugar de guardar clips en CraftCrew.
-            </p>
-          )}
+          <h2 className="section-title">{mediaUrl ? t('media.changeLink') : t('media.linkTitle')}</h2>
+          {!mediaUrl && <p className="muted">{t('media.linkHelp')}</p>}
           <label className="field">
-            <span>Enlace de la carpeta</span>
+            <span>{t('media.linkLabel')}</span>
             <input
               type="url"
               value={linkDraft}
@@ -144,10 +136,10 @@ export default function MediaTab() {
             />
           </label>
           <div className="row-actions">
-            <button type="submit" className="btn btn--sm" disabled={busy}>{busy ? 'Guardando' : 'Guardar enlace'}</button>
+            <button type="submit" className="btn btn--sm" disabled={busy}>{busy ? t('media.saving') : t('media.saveLink')}</button>
             {mediaUrl && (
               <button type="button" className="btn btn--line btn--sm" onClick={clearLink} disabled={busy}>
-                Quitar enlace
+                {t('media.removeLink')}
               </button>
             )}
           </div>
@@ -158,14 +150,14 @@ export default function MediaTab() {
         <>
           <form onSubmit={upload} className="panel media-form">
             <label className="field grow">
-              <span>Título del clip</span>
+              <span>{t('media.clipTitle')}</span>
               <input name="title" required maxLength={120} />
             </label>
             <label className="field grow">
-              <span>Archivo (vídeo o imagen)</span>
+              <span>{t('media.fileLabel')}</span>
               <input name="file" type="file" accept="video/*,image/*" required />
             </label>
-            <button type="submit" className="btn" disabled={busy}>{busy ? 'Subiendo' : 'Subir clip'}</button>
+            <button type="submit" className="btn" disabled={busy}>{busy ? t('media.uploading') : t('media.upload')}</button>
           </form>
 
           <div className="media-grid">
@@ -179,13 +171,13 @@ export default function MediaTab() {
                 <figcaption>
                   <div>
                     <span className="media-title">{m.title}</span>
-                    <span className="muted">{m.uploader} · {formatDate(m.created_at)}</span>
+                    <span className="muted">{m.uploader}, {formatDate(m.created_at, lang)}</span>
                   </div>
-                  {admin && <button type="button" className="link link--danger" onClick={() => remove(m.id)}>Borrar</button>}
+                  {admin && <button type="button" className="link link--danger" onClick={() => remove(m.id)}>{t('mods.delete')}</button>}
                 </figcaption>
               </figure>
             ))}
-            {items.length === 0 && <p className="muted empty">Todavía no hay clips. Sube el primero.</p>}
+            {items.length === 0 && <p className="muted empty">{t('media.empty')}</p>}
           </div>
         </>
       )}
