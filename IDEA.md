@@ -31,10 +31,11 @@ Al crear un servidor se accede a un panel con varias pestañas:
 - Interfaz tipo administrador de archivos (carpetas, lista, nombre, tamaño, fecha).
 - El admin puede subir archivos (`.jar` y otros).
 - Los miembros pueden descargarlos.
-- Posibilidad de añadir una nota por mod (cliente / servidor / opcional).
+- Posibilidad de añadir una nota por mod, como instalarlo etc(cliente / servidor / opcional).
 - Restricciones de subida configuradas (tamaño máximo y tipos permitidos).
 
 #### 3.2 Media
+Conexion a carpeta externa tipo drive, todo lo que subas se sube a esa carpeta siempre que tengas los permisos
 - Galería de clips y vídeos de momentos destacados.
 - Cualquier miembro puede subir contenido.
 - Vista previa y reproducción en la propia web.
