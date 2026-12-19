@@ -14,7 +14,7 @@ export default function Shell() {
   }
 
   return (
-    <>
+    <div className="shell">
       <header className="bar">
         <div className="container bar-in">
           <Link to="/" className="wordmark">CraftCrew</Link>
@@ -26,14 +26,14 @@ export default function Shell() {
           </nav>
         </div>
       </header>
-      <main className="container">
+      <main className="container shell-main">
         <Outlet />
       </main>
-      <footer className="container footer shell-footer">
+      <footer className="container footer">
         <span className="muted">CraftCrew</span>
         <Link to="/como-funciona" className="nav-link">{t('nav.howItWorks')}</Link>
         <span className="muted">{t('landing.footerTagline')}</span>
       </footer>
-    </>
+    </div>
   );
 }

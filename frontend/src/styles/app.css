@@ -142,6 +142,15 @@ a:hover { color: var(--color-accent); }
 }
 .nav-link:hover, .nav-link.active { color: var(--color-ink); }
 
+/* Sticky footer layout */
+.landing, .shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.landing > .footer, .shell > .footer { margin-top: auto; }
+.shell-main { flex: 1 0 auto; padding-bottom: var(--space-2xl); }
+
 /* Landing */
 .topbar {
   display: flex;
@@ -261,8 +270,8 @@ a:hover { color: var(--color-accent); }
   padding-block: var(--space-lg);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
-.shell-footer { margin-top: var(--space-2xl); }
 .auth-foot {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -274,7 +283,14 @@ a:hover { color: var(--color-accent); }
 }
 
 /* Auth */
-.auth { display: grid; gap: var(--space-xl); justify-items: start; padding-block: var(--space-xl); }
+.auth {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xl);
+  min-height: 100svh;
+  padding-block: var(--space-xl);
+}
 .auth-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); width: 100%; }
 .auth-panel { width: min(440px, 100%); }
 .auth-panel h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
