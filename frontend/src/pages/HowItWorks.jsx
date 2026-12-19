@@ -56,6 +56,7 @@ export default function HowItWorks() {
 
       <footer className="container footer">
         <span className="muted">CraftCrew</span>
+        <Link to="/como-funciona" className="nav-link">{t('nav.howItWorks')}</Link>
         <span className="muted">{t('landing.footerTagline')}</span>
       </footer>
     </div>

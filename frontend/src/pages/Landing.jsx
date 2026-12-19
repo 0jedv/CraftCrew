@@ -26,7 +26,10 @@ export default function Landing() {
           <Link to="/como-funciona" className="nav-link">{t('nav.howItWorks')}</Link>
           <LangSwitch />
           {user ? (
-            <Link to="/servers" className="btn btn--line btn--sm">{t('nav.myServers')}</Link>
+            <>
+              <Link to="/perfil" className="nav-link">{t('nav.profile')}</Link>
+              <Link to="/servers" className="btn btn--line btn--sm">{t('nav.myServers')}</Link>
+            </>
           ) : (
             <>
               <Link to="/login" className="nav-link">{t('nav.login')}</Link>
@@ -42,7 +45,11 @@ export default function Landing() {
           <p className="lead">{t('landing.heroLead')}</p>
           <div className="hero-actions">
             <Link to={user ? '/servers' : '/register'} className="btn">{t('landing.createServer')}</Link>
-            <Link to="/login" className="btn btn--line">{t('landing.haveAccount')}</Link>
+            {user ? (
+              <Link to="/perfil" className="btn btn--line">{t('nav.profile')}</Link>
+            ) : (
+              <Link to="/login" className="btn btn--line">{t('landing.haveAccount')}</Link>
+            )}
           </div>
         </div>
         <div className="hero-scene frame ticks">
@@ -78,6 +85,7 @@ export default function Landing() {
 
       <footer className="container footer">
         <span className="muted">CraftCrew</span>
+        <Link to="/como-funciona" className="nav-link">{t('nav.howItWorks')}</Link>
         <span className="muted">{t('landing.footerTagline')}</span>
       </footer>
     </div>

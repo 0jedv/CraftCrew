@@ -62,6 +62,10 @@ export default function AuthPage({ mode }) {
           <Link to={isRegister ? '/login' : '/register'}>{isRegister ? t('auth.goLogin') : t('auth.goRegister')}</Link>
         </p>
       </div>
+      <footer className="auth-foot">
+        <span className="muted">CraftCrew</span>
+        <Link to="/como-funciona" className="nav-link">{t('nav.howItWorks')}</Link>
+      </footer>
     </div>
   );
 }

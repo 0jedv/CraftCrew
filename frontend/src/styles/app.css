@@ -255,9 +255,21 @@ a:hover { color: var(--color-accent); }
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-md);
   padding-block: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+.shell-footer { margin-top: var(--space-2xl); }
+.auth-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding-top: var(--space-md);
   border-top: var(--rule-hair) solid var(--color-rule);
 }
 

@@ -29,6 +29,11 @@ export default function Shell() {
       <main className="container">
         <Outlet />
       </main>
+      <footer className="container footer shell-footer">
+        <span className="muted">CraftCrew</span>
+        <Link to="/como-funciona" className="nav-link">{t('nav.howItWorks')}</Link>
+        <span className="muted">{t('landing.footerTagline')}</span>
+      </footer>
     </>
   );
 }
