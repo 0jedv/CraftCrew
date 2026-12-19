@@ -27,7 +27,7 @@ Al crear un servidor se muestra su nombre, descripción y código de invitación
 ### Roles
 
 - **Admin:** creador del servidor. Gestiona mods, Media, eventos, misiones y normas.
-- **Miembro:** accede al servidor, descarga mods, vota eventos, marca misiones, usa el chat y sube clips si no hay carpeta externa.
+- **Miembro:** accede al servidor, descarga mods, vota eventos, marca misiones, usa el chat y sube clips hay carpeta externa.
 
 ### Invitaciones
 
