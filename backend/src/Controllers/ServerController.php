@@ -55,7 +55,7 @@ final class ServerController
     {
         $user = need_me();
         $role = need_member($sid, $user);
-        $server = one('SELECT id, name, description, invite_code FROM servers WHERE id = ?', [$sid]);
+        $server = one('SELECT id, name, description, invite_code, media_url FROM servers WHERE id = ?', [$sid]);
         $minutes = (int) cfg('online_minutes');
         $members = all(
             "SELECT u.id, u.username, m.role,
@@ -89,5 +89,25 @@ final class ServerController
         }
         q('INSERT INTO rules (server_id, body) VALUES (?, ?) ON DUPLICATE KEY UPDATE body = ?', [$sid, $text, $text]);
         out(['ok' => true]);
+    }
+
+    public static function updateMediaLink(int $sid): void
+    {
+        $user = need_me();
+        need_member($sid, $user, true);
+        $url = trim((string) (body()['url'] ?? ''));
+        if ($url === '') {
+            q('UPDATE servers SET media_url = NULL WHERE id = ?', [$sid]);
+            out(['media_url' => null]);
+        }
+        if (strlen($url) > 500 || !filter_var($url, FILTER_VALIDATE_URL)) {
+            fail('El enlace no es válido');
+        }
+        $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+        if (!in_array($scheme, ['http', 'https'], true)) {
+            fail('El enlace debe empezar por https://');
+        }
+        q('UPDATE servers SET media_url = ? WHERE id = ?', [$url, $sid]);
+        out(['media_url' => $url]);
     }
 }

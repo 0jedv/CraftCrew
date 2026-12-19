@@ -3,3 +3,4 @@ frontend/dist/
 backend/storage/
 .hallmark/
 .env
+backend/php-server.log

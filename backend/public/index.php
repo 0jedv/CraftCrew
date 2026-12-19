@@ -22,6 +22,7 @@ $routes = [
     ['GET', '#^/api/servers/(\d+)$#', [ServerController::class, 'show']],
     ['GET', '#^/api/servers/(\d+)/rules$#', [ServerController::class, 'getRules']],
     ['PUT', '#^/api/servers/(\d+)/rules$#', [ServerController::class, 'updateRules']],
+    ['PUT', '#^/api/servers/(\d+)/media-link$#', [ServerController::class, 'updateMediaLink']],
 
     ['GET', '#^/api/servers/(\d+)/files$#', [FileController::class, 'list']],
     ['POST', '#^/api/servers/(\d+)/folders$#', [FileController::class, 'createFolder']],

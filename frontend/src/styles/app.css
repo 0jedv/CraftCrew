@@ -322,6 +322,16 @@ a:hover { color: var(--color-accent); }
 
 .media-form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-md); }
 .grow { flex: 1 1 220px; }
+.drive-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--space-md); }
+.drive-frame {
+  display: block;
+  width: 100%;
+  height: clamp(420px, 65svh, 720px);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink-2);
+}
 .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(0, 1fr)); gap: var(--space-md); }
 .media-card { margin: 0; color: var(--color-ink-2); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
 .media-card video, .media-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--color-paper-3); color: var(--color-ink-2); }

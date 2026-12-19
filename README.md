@@ -47,7 +47,7 @@ Abre `http://localhost:5173`. Vite reenvía `/api` al backend en el puerto 8000.
 - Registro, login y sesión.
 - Panel de servidor con pestañas:
   - **Mods:** explorador de carpetas, subida de archivos por el admin (con nota) y descarga para miembros. Detecta duplicados por SHA-256.
-  - **Media:** los miembros suben clips o imágenes y se reproducen en la web.
+  - **Media:** los miembros suben clips o imágenes y se reproducen en la web, o el admin enlaza una carpeta externa (Google Drive) que se incrusta y se abre desde la pestaña sin guardar nada en el servidor.
   - **Chat:** mensajes del servidor, con miembros activos en los últimos 5 minutos.
   - **Misiones:** el admin crea retos; cada jugador marca los suyos como completados.
   - **Normas:** texto editable solo por el admin.
