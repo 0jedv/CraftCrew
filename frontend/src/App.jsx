@@ -4,6 +4,7 @@ import Shell from './components/Shell.jsx';
 import Landing from './pages/Landing.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import Profile from './pages/Profile.jsx';
 import ServerPage from './pages/ServerPage.jsx';
 import ModsTab from './pages/tabs/ModsTab.jsx';
 import MediaTab from './pages/tabs/MediaTab.jsx';
@@ -25,6 +26,7 @@ export default function App() {
       <Route path="/register" element={<AuthPage mode="register" />} />
       <Route element={<RequireAuth><Shell /></RequireAuth>}>
         <Route path="/servers" element={<Dashboard />} />
+        <Route path="/perfil" element={<Profile />} />
         <Route path="/servers/:id" element={<ServerPage />}>
           <Route index element={<Navigate to="mods" replace />} />
           <Route path="mods" element={<ModsTab />} />

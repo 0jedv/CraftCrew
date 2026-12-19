@@ -20,7 +20,7 @@ final class FileController
         out([
             'crumbs' => $crumbs,
             'folders' => all(
-                'SELECT id, name FROM folders WHERE server_id = ? AND parent_id <=> ? ORDER BY name',
+                'SELECT id, name, note, created_at FROM folders WHERE server_id = ? AND parent_id <=> ? ORDER BY name',
                 [$sid, $folderId]
             ),
             'files' => all(
@@ -42,8 +42,19 @@ final class FileController
             fail('El nombre de la carpeta no es válido');
         }
         $parent = self::folderId($sid, $b['parent_id'] ?? null);
-        q('INSERT INTO folders (server_id, parent_id, name) VALUES (?, ?, ?)', [$sid, $parent, $name]);
+        $note = mb_substr(trim((string) ($b['note'] ?? '')), 0, 500);
+        q('INSERT INTO folders (server_id, parent_id, name, note) VALUES (?, ?, ?, ?)', [$sid, $parent, $name, $note]);
         out(['id' => (int) db()->lastInsertId()], 201);
+    }
+
+    public static function updateFolder(int $id): void
+    {
+        $user = need_me();
+        $folder = one('SELECT server_id FROM folders WHERE id = ?', [$id]) ?? fail('Carpeta no encontrada', 404);
+        need_member((int) $folder['server_id'], $user, true);
+        $note = mb_substr(trim((string) (body()['note'] ?? '')), 0, 500);
+        q('UPDATE folders SET note = ? WHERE id = ?', [$note, $id]);
+        out(['ok' => true]);
     }
 
     public static function upload(int $sid): void

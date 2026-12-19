@@ -14,10 +14,10 @@ export default function Shell() {
     <>
       <header className="bar">
         <div className="container bar-in">
-          <Link to="/servers" className="wordmark">CraftCrew</Link>
+          <Link to="/" className="wordmark">CraftCrew</Link>
           <nav className="bar-nav">
             <NavLink to="/servers" className="nav-link">Servidores</NavLink>
-            <span className="nav-user">{user.username}</span>
+            <NavLink to="/perfil" className="nav-link nav-user">{user.username}</NavLink>
             <button type="button" className="btn btn--line btn--sm" onClick={signOut}>Salir</button>
           </nav>
         </div>

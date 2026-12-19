@@ -15,6 +15,8 @@ $routes = [
     ['POST', '#^/api/auth/login$#', [AuthController::class, 'login']],
     ['POST', '#^/api/auth/logout$#', [AuthController::class, 'logout']],
     ['GET', '#^/api/auth/me$#', [AuthController::class, 'me']],
+    ['PUT', '#^/api/auth/profile$#', [AuthController::class, 'updateProfile']],
+    ['PUT', '#^/api/auth/password$#', [AuthController::class, 'changePassword']],
 
     ['GET', '#^/api/servers$#', [ServerController::class, 'index']],
     ['POST', '#^/api/servers$#', [ServerController::class, 'create']],
@@ -29,6 +31,7 @@ $routes = [
     ['POST', '#^/api/servers/(\d+)/files$#', [FileController::class, 'upload']],
     ['GET', '#^/api/files/(\d+)/download$#', [FileController::class, 'download']],
     ['DELETE', '#^/api/files/(\d+)$#', [FileController::class, 'delete']],
+    ['PUT', '#^/api/folders/(\d+)$#', [FileController::class, 'updateFolder']],
 
     ['GET', '#^/api/servers/(\d+)/media$#', [MediaController::class, 'list']],
     ['POST', '#^/api/servers/(\d+)/media$#', [MediaController::class, 'upload']],

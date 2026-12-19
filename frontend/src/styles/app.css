@@ -314,6 +314,19 @@ a:hover { color: var(--color-accent); }
 .link { background: none; border: 0; padding: 0 0 0 var(--space-md); color: var(--color-ink-2); font: 400 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer; }
 .link:hover { color: var(--color-accent); }
 .link--danger { color: var(--color-muted); }
+.link:disabled { opacity: 0.5; cursor: not-allowed; }
+.inline-input {
+  width: 100%;
+  min-width: 120px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  padding: var(--space-xs) 8px;
+  font: 300 var(--text-sm)/1.4 var(--font-body);
+  caret-color: var(--color-accent);
+}
+.inline-input:focus { outline: none; border-color: var(--color-accent); }
 .link--danger:hover { color: var(--color-danger); }
 
 .tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--space-md); }

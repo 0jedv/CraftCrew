@@ -43,6 +43,8 @@ CREATE TABLE folders (
   server_id INT UNSIGNED NOT NULL,
   parent_id INT UNSIGNED NULL,
   name VARCHAR(120) NOT NULL,
+  note VARCHAR(500) NOT NULL DEFAULT '',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (server_id) REFERENCES servers(id) ON DELETE CASCADE,
   FOREIGN KEY (parent_id) REFERENCES folders(id) ON DELETE CASCADE,
   INDEX idx_folders_parent (server_id, parent_id)
